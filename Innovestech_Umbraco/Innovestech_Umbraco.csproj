@@ -619,6 +619,7 @@
     <Content Include="Views\Partials\Contact_Form.cshtml" />
     <Content Include="Views\Partials\_GoogleAnalytics.cshtml" />
     <None Include="secrets.example.config" />
+    <None Include="connectionStrings.example.config" />
     <Content Include="Views\Partials\turq-button.cshtml" />
     <Content Include="Views\Partials\white-button.cshtml" />
     <Content Include="Views\Partials\Navigation-Button-Right.cshtml" />

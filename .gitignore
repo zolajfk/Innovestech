@@ -19,5 +19,8 @@ src/Innovestech.Cms/wwwroot/media/
 src/Innovestech.Cms/appsettings.Local.json
 src/Innovestech.Cms/appsettings.Production.json
 
-# Local secrets (see Innovestech_Umbraco/secrets.example.config)
+# Local secrets (see Innovestech_Umbraco/secrets.example.config and connectionStrings.example.config)
 /Innovestech_Umbraco/secrets.config
+/Innovestech_Umbraco/connectionStrings.config
+# Build copy of Web.config (would contain the same connection strings)
+/Innovestech_Umbraco/bin/TSPadel_Umbraco.dll.config
