@@ -20,13 +20,12 @@ public class InnovestechSetupComposer : IComposer
         builder.Services.AddTransient<Import.V8Importer>();
         builder.AddNotificationAsyncHandler<UmbracoApplicationStartedNotification, InnovestechSetupHandler>();
 
-        // Headless: the Content Delivery API is always on. ApiKey comes from appsettings (Local / server).
+        // Headless: the Content Delivery API is always on. PublicAccess and ApiKey come from appsettings:
+        // open locally, key-only on the server (appsettings.Production.json, see docs\deployment-guide.md).
         builder.Services.Configure<DeliveryApiSettings>(o =>
         {
             o.Enabled = true;
-            o.PublicAccess = true;
             o.Media.Enabled = true;
-            o.Media.PublicAccess = true;
         });
     }
 }
