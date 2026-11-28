@@ -6,7 +6,7 @@ using  Umbraco.Core.Models;
 using  Umbraco.Core.Models.PublishedContent;
 using  Umbraco.Web;
 using  Umbraco.ModelsBuilder.Embedded;
-[assembly:ModelsBuilderAssembly(PureLive = true, SourceHash = "40eb0389e8d004be")]
+[assembly:ModelsBuilderAssembly(PureLive = true, SourceHash = "83032fa8985a7793")]
 [assembly:System.Reflection.AssemblyVersion("0.0.0.1")]
 
 
@@ -109,6 +109,13 @@ namespace Umbraco.Web.PublishedModels
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.9")]
 		[ImplementPropertyType("pageBlocks")]
 		public virtual global::Umbraco.Core.Models.Blocks.BlockListModel PageBlocks => this.Value<global::Umbraco.Core.Models.Blocks.BlockListModel>("pageBlocks");
+
+		///<summary>
+		/// Secondary Blocks
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.9")]
+		[ImplementPropertyType("secondaryBlocks")]
+		public virtual global::Umbraco.Core.Models.Blocks.BlockListModel SecondaryBlocks => this.Value<global::Umbraco.Core.Models.Blocks.BlockListModel>("secondaryBlocks");
 
 		///<summary>
 		/// SEO Description
@@ -236,6 +243,34 @@ namespace Umbraco.Web.PublishedModels
 		{ }
 
 		// properties
+
+		///<summary>
+		/// Company Synopsis
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.9")]
+		[ImplementPropertyType("companySynopsis")]
+		public virtual string CompanySynopsis => this.Value<string>("companySynopsis");
+
+		///<summary>
+		/// Company URL
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.9")]
+		[ImplementPropertyType("companyURL")]
+		public virtual string CompanyUrl => this.Value<string>("companyURL");
+
+		///<summary>
+		/// How do we help?
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.9")]
+		[ImplementPropertyType("howDoWeHelp")]
+		public virtual global::System.Web.IHtmlString HowDoWeHelp => this.Value<global::System.Web.IHtmlString>("howDoWeHelp");
+
+		///<summary>
+		/// What do they do?
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.9")]
+		[ImplementPropertyType("whatDoTheyDo")]
+		public virtual global::System.Web.IHtmlString WhatDoTheyDo => this.Value<global::System.Web.IHtmlString>("whatDoTheyDo");
 	}
 
 	/// <summary>Settings</summary>
@@ -528,6 +563,13 @@ namespace Umbraco.Web.PublishedModels
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.9")]
 		[ImplementPropertyType("styleUsed")]
 		public virtual string StyleUsed => this.Value<string>("styleUsed");
+
+		///<summary>
+		/// Sub Style
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.9")]
+		[ImplementPropertyType("subStyle")]
+		public virtual string SubStyle => this.Value<string>("subStyle");
 
 		///<summary>
 		/// Text
@@ -1062,6 +1104,86 @@ namespace Umbraco.Web.PublishedModels
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.9")]
 		[ImplementPropertyType("text")]
 		public virtual string Text => this.Value<string>("text");
+	}
+
+	/// <summary>Case Studies Block</summary>
+	[PublishedModel("caseStudiesBlock")]
+	public partial class CaseStudiesBlock : PublishedElementModel
+	{
+		// helpers
+#pragma warning disable 0109 // new is redundant
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.9")]
+		public new const string ModelTypeAlias = "caseStudiesBlock";
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.9")]
+		public new const PublishedItemType ModelItemType = PublishedItemType.Content;
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.9")]
+		public new static IPublishedContentType GetModelContentType()
+			=> PublishedModelUtility.GetModelContentType(ModelItemType, ModelTypeAlias);
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.9")]
+		public static IPublishedPropertyType GetModelPropertyType<TValue>(Expression<Func<CaseStudiesBlock, TValue>> selector)
+			=> PublishedModelUtility.GetModelPropertyType(GetModelContentType(), selector);
+#pragma warning restore 0109
+
+		// ctor
+		public CaseStudiesBlock(IPublishedElement content)
+			: base(content)
+		{ }
+
+		// properties
+
+		///<summary>
+		/// Block Padding
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.9")]
+		[ImplementPropertyType("blockPadding")]
+		public virtual string BlockPadding => this.Value<string>("blockPadding");
+
+		///<summary>
+		/// Block Width
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.9")]
+		[ImplementPropertyType("blockWidth")]
+		public virtual string BlockWidth => this.Value<string>("blockWidth");
+
+		///<summary>
+		/// Case Studies
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.9")]
+		[ImplementPropertyType("caseStudies")]
+		public virtual global::System.Collections.Generic.IEnumerable<global::Umbraco.Core.Models.PublishedContent.IPublishedContent> CaseStudies => this.Value<global::System.Collections.Generic.IEnumerable<global::Umbraco.Core.Models.PublishedContent.IPublishedContent>>("caseStudies");
+
+		///<summary>
+		/// Image Crop
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.9")]
+		[ImplementPropertyType("imageCrop")]
+		public virtual string ImageCrop => this.Value<string>("imageCrop");
+	}
+
+	/// <summary>Site Map</summary>
+	[PublishedModel("siteMap")]
+	public partial class SiteMap : PublishedContentModel
+	{
+		// helpers
+#pragma warning disable 0109 // new is redundant
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.9")]
+		public new const string ModelTypeAlias = "siteMap";
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.9")]
+		public new const PublishedItemType ModelItemType = PublishedItemType.Content;
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.9")]
+		public new static IPublishedContentType GetModelContentType()
+			=> PublishedModelUtility.GetModelContentType(ModelItemType, ModelTypeAlias);
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.9")]
+		public static IPublishedPropertyType GetModelPropertyType<TValue>(Expression<Func<SiteMap, TValue>> selector)
+			=> PublishedModelUtility.GetModelPropertyType(GetModelContentType(), selector);
+#pragma warning restore 0109
+
+		// ctor
+		public SiteMap(IPublishedContent content)
+			: base(content)
+		{ }
+
+		// properties
 	}
 
 	/// <summary>Folder</summary>

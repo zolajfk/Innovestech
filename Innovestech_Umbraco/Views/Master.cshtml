@@ -3,6 +3,8 @@
 @using System.Web.Optimization;
 @{
     Layout = null;
+    string canonUrl = Request.Url.AbsolutePath;
+    canonUrl = "https://www.innovestech.co.uk" + canonUrl.ToLower();
 }
 
 <!DOCTYPE html>
@@ -13,9 +15,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
     <meta name="description" content="@{WriteLiteral(Model.Value("seoDescription"));}">
-    <meta name="title" content="@{WriteLiteral(Model.Value("seoTitle"));}">
+    <title>@(Model.Value<string>("seoTitle") ?? Model.Name) | InnovesTech</title>
+    @if (Model.Value("hideInXmlSiteMap") != null && Model.Value<Boolean>("hideInXmlSiteMap") == true)
+    {
+        <meta name="robots" content="noindex">
+    }
+    <link rel="canonical" href="@canonUrl" />
     <meta name="author" content="">
-    <link rel="icon" href="/images/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
 
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gotham Medium:wght@400&amp;display=swap" />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
@@ -30,18 +40,11 @@
     <script type="text/javascript" src="~/Scripts/additional-methods.js"></script>
     <script type="text/javascript" src="~/Scripts/custom/customfunctions.js"></script>
     <!-- <link rel="stylesheet" href="~/css/global.css?r=rs" /> -->
-    <link rel="stylesheet" href="~/css/global2.css?r=rs4" />
+    <link rel="stylesheet" href="~/css/global2.css?r=rs8" />
 
     <script src="https://cdn.jsdelivr.net/bxslider/4.2.12/jquery.bxslider.min.js"></script>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LGD2G5H1M2"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-
-        gtag('config', 'G-LGD2G5H1M2');
-    </script>
+    @Html.Partial("_GoogleAnalytics")
+    <script src="https://www.google.com/recaptcha/api.js?render=@Innovestech_Umbraco.Helpers.SiteSettings.RecaptchaSiteKey"></script>
 </head>
 
 <body>

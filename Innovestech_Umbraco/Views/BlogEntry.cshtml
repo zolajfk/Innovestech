@@ -2,6 +2,63 @@
 @using ContentModels = Umbraco.Web.PublishedModels;
 @{
     Layout = "Master.cshtml";
+    var typedMediaPickerSingle = Model.Value<MediaWithCrops>("headerImage");
+    var cropUrl = typedMediaPickerSingle.GetCropUrl("sliderImage");
 }
 
 @Html.GetBlockListHtml(Model.Value<Umbraco.Core.Models.Blocks.BlockListModel>("pageBlocks"))
+
+<div class="col-12 text-bg-light vstack align-items-center py-2 py-md-3">
+    <div class="col-12 p-0 m-0 row mb-3">
+        <div class="col-md-2"></div>
+        <div class="col-md-8 align-item-start">
+            <a class="text-secondary" href="/case-studies">Back to all case studies</a>
+        </div>
+        <div class="col-2"></div>
+    </div>
+    
+    <div class="col-12 row">
+        <div class="col-md-2"></div>
+        <div class="col-md-8">
+            <div class="col-12 row">
+                <div class="col-12 col-md-3 p-0 m-0 vstack align-items-center align-items-md-start">
+                    <img class="rounded-2" src="@cropUrl" />
+                </div>
+                <div class="col-12 col-md-9 p-0 m-0 p-lg-5 vstack align-items-center align-items-md-start">
+                    <h1>@Model.Name</h1>
+                    <h2 class="vstack align-items-center align-items-md-start">@Model.Value("companySynopsis")</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-2"></div>
+    </div>
+</div>
+<div class="col-12 text-bg-white vstack align-items-center py-2 py-md-3">
+    <div class="col-12 m-0 p-0 row">
+        <div class="col-md-2 m-0 p-0 text-end">&nbsp;&nbsp;</div>
+        <div class="col-md-8 m-0 p-5 border border-dark-subtle rounded-2 bg-white vstack align-items-center align-items-md-start">
+            <h3 class="text-secondary"><i class="fa-solid fa-print fa-1x"></i> What do @Model.Name do?</h3>
+            @Model.Value("whatDoTheyDo")
+        </div>
+        <div class="col-md-2 m-0 p-0 text-end">&nbsp;&nbsp;</div>
+    </div>
+</div>
+<div class="col-12 text-bg-white vstack align-items-center py-2 py-md-3">
+    <div class="col-12 m-0 p-0 row">
+        <div class="col-md-2 d-none d-md-block m-0 p-0 text-end">&nbsp;&nbsp;</div>
+        <div class="col-12 col-md-8 m-0 p-5 shadow-lg rounded-2 text-bg-primary vstack align-items-center align-items-md-start">
+            <h3><i class="fa-solid fa-handshake-angle fa-1x"></i> How do Innovestech help?</h3>
+            @Model.Value("howDoWeHelp")
+        </div>
+        <div class="col-md-2 d-none d-md-block m-0 p-0 text-end">&nbsp;&nbsp;</div>
+    </div>
+</div>
+<div class="col-12 text-bg-secondary vstack align-items-center py-2 py-md-3">
+    <h3>Ready to achieve similar results?</h3>
+    <p>Let's discuss how Innovestech can help your organisation reach its full potential</p>
+    <a href="/contact-innovestech"><button class="btn btn-white">Get in touch</button></a>
+</div>
+<div class="col-12 text-bg-white vstack align-items-center py-2 py-md-3">
+    <h3 class="text-primary">Explore more success stories</h3>
+   <a class="text-secondary" href="/case-studies">View all case studies</a>
+</div>

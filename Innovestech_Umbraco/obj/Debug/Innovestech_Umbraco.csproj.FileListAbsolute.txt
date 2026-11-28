@@ -229,3 +229,9 @@ C:\Development\Innovestech\Innovestech_Umbraco\obj\Debug\Innovestech_Umbraco.csp
 C:\Development\Innovestech\Innovestech_Umbraco\obj\Debug\Innovest.111C3435.Up2Date
 C:\Development\Innovestech\Innovestech_Umbraco\obj\Debug\TSPadel_Umbraco.dll
 C:\Development\Innovestech\Innovestech_Umbraco\obj\Debug\TSPadel_Umbraco.pdb
+C:\Development\Innovestech\Innovestech_Umbraco\bin\Microsoft.Identity.Client.dll
+C:\Development\Innovestech\Innovestech_Umbraco\bin\Microsoft.IdentityModel.Abstractions.dll
+C:\Development\Innovestech\Innovestech_Umbraco\bin\System.Formats.Asn1.dll
+C:\Development\Innovestech\Innovestech_Umbraco\bin\Microsoft.Identity.Client.xml
+C:\Development\Innovestech\Innovestech_Umbraco\bin\Microsoft.IdentityModel.Abstractions.xml
+C:\Development\Innovestech\Innovestech_Umbraco\bin\System.Formats.Asn1.xml

@@ -13,7 +13,7 @@ namespace TSPadel_Umbraco.Extensions
         public static string GetConnectionString()
         {
             string returnValue = null;
-            ConnectionStringSettings settings = ConfigurationManager.ConnectionStrings["TSPadel_System"];
+            ConnectionStringSettings settings = ConfigurationManager.ConnectionStrings["Innovestech_System"];
 
             //If found, return the connection string.
             if (settings != null)

@@ -27,77 +27,98 @@
 @using (Html.BeginUmbracoForm<ContactSurfaceController>("ContactBlock", null, new { @id = "contactForm", @class = "h-100 align-content-center" }))
 {
     @Html.ValidationSummary("contactFormModel", true)
-    <div class="vstack gap-2 gap-md-3 py-4">
-        <div class="row row-gap-2 m-0">
-            <div class="col-md-6">
-                @Html.TextBoxFor(m => Model.First_Name, new { @class = "form-control required", @placeholder = "First Name" })
-                @Html.ValidationMessageFor(m => Model.First_Name)
-            </div>
-            <div class="col-md-6">
-                @Html.TextBoxFor(m => Model.Last_Name, new { @class = "form-control required", @placeholder = "Last Name" })
-                @Html.ValidationMessageFor(m => Model.Last_Name)
-            </div>
+<div class="vstack gap-2 gap-md-3 py-4">
+    <div class="row row-gap-2 m-0">
+        <div class="col-md-6">
+            @Html.TextBoxFor(m => Model.First_Name, new { @class = "form-control required", @placeholder = "First Name" })
+            @Html.ValidationMessageFor(m => Model.First_Name)
         </div>
-        <div class="row row-gap-2  m-0">
-            <div class="col-md-6">
-                @Html.TextBoxFor(m => Model.Email_Address, new { @class = "form-control required", @placeholder = "Email Address" })
-                @Html.ValidationMessageFor(m => Model.Email_Address)
-            </div>
-            <div class="col-md-6">
-                @Html.TextBoxFor(m => Model.Phone_Number, new { @class = "form-control required", @placeholder = "Phone Number" })
-                @Html.ValidationMessageFor(m => Model.Phone_Number)
-            </div>
+        <div class="col-md-6">
+            @Html.TextBoxFor(m => Model.Last_Name, new { @class = "form-control required", @placeholder = "Last Name" })
+            @Html.ValidationMessageFor(m => Model.Last_Name)
         </div>
-        <div class="row m-0">
-            <div class="col-12">
-                @Html.TextAreaFor(m => Model.Contact_Message, new { @class = "form-control required", @rows = "4", @placeholder = "Message" })
-                @Html.ValidationMessageFor(m => Model.Contact_Message)
-            </div>
+    </div>
+    <div class="row row-gap-2  m-0">
+        <div class="col-md-6">
+            @Html.TextBoxFor(m => Model.Email_Address, new { @class = "form-control required", @placeholder = "Email Address" })
+            @Html.ValidationMessageFor(m => Model.Email_Address)
         </div>
-        <div class="row m-0">
-            <div class="col-12 vstack gap-2 gap-md-3">
-                <button class="btn btn-success">
-                    <i class="fa fa-check me-2"></i>Submit
-                </button>
-                <div id="formSubmitted" class="alert alert-success" style="display:none">
-                    Thank you for your contact request - a member of the team will be in touch with you
-                </div>
+        <div class="col-md-6">
+            @Html.TextBoxFor(m => Model.Phone_Number, new { @class = "form-control required", @placeholder = "Phone Number" })
+            @Html.ValidationMessageFor(m => Model.Phone_Number)
+        </div>
+    </div>
+    <div class="row m-0">
+        <div class="col-12">
+            @Html.TextAreaFor(m => Model.Contact_Message, new { @class = "form-control required", @rows = "4", @placeholder = "Message" })
+            @Html.ValidationMessageFor(m => Model.Contact_Message)
+        </div>
+    </div>
+    @Html.HiddenFor(m => Model.Contact_utm_source, new { @class = "uSource" })
+    @Html.HiddenFor(m => Model.Contact_utm_term, new { @class = "uTerm" })
+    @Html.HiddenFor(m => Model.Contact_utm_medium, new { @class = "uMedium" })
+    @Html.HiddenFor(m => Model.Contact_utm_campaign, new { @class = "uCampaign" })
+    @Html.HiddenFor(m => Model.Contact_utm_content, new { @class = "uContent" })
+    @Html.HiddenFor(m => Model.Contact_Type)
+    @Html.HiddenFor(m => Model.recaptchaResponse)
+    <div class="row m-0">
+        <div class="col-12 vstack gap-2 gap-md-3">
+            <button class="btn btn-success" type="submit">
+                <i class="fa fa-check me-2"></i>Submit
+            </button>
+            <div id="recaptcha-badge"></div>
+            <div id="formSubmitted" class="alert alert-success" style="display:none">
+                Thank you for your contact request - a member of the team will be in touch with you
             </div>
         </div>
     </div>
+</div>
 }
 
 <script>
 
     $("form").on("submit", function (event) {
         event.preventDefault();
-        if ($("#contactForm").valid()) {
-            var formData = new FormData(this);
-            let form = $("#contactForm");
-            let url = form.attr('action');
 
-            $.ajax({
-                type: "POST",
-                url: url,
-                data: formData,
-                success: function (data) {
+        var form = $("#contactForm");
 
-                    // Ajax call completed successfully
-                    $("#formSubmitted").show();
-                },
-                error: function (data) {
+        // Validate first before executing reCAPTCHA
+        if (!form.valid()) {
+            return;
+        }
 
-                    // Some error in ajax call
-                    alert("some Error");
-                },
-                cache: false,
-                contentType: false,
-                processData: false
-            });
+        grecaptcha.ready(function () {
+            grecaptcha.execute('@Innovestech_Umbraco.Helpers.SiteSettings.RecaptchaSiteKey', { action: 'submit' })
+                .then(function (token) {
 
-            /*if (!$("#applicationForm").valid()) {
+                    // *** THIS IS WHAT WAS MISSING ***
+                    // Append the token to the form so it's sent with the POST
+                    var tokenInput = $("#g-recaptcha-response");
+                    if (tokenInput.length === 0) {
+                        form.append('<input type="hidden" id="g-recaptcha-response" name="g-recaptcha-response" />');
+                    }
+                    $("#recaptchaResponse").val(token);
 
-            }*/
-        };
+                    // Now build form data AFTER token is appended
+                    var formData = new FormData(form[0]); // Note: form[0] not form
+                    var url = form.attr('action');
+
+                    $.ajax({
+                        type: "POST",
+                        url: url,
+                        data: formData,
+                        success: function (data) {
+                            $("#formSubmitted").show();
+                        },
+                        error: function (data) {
+                            alert("An error occurred, please try again.");
+                        },
+                        cache: false,
+                        contentType: false,
+                        processData: false
+                    });
+                });
+        });
     });
+
 </script>

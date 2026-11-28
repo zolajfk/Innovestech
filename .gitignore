@@ -6,3 +6,6 @@
 /Innovestech_Umbraco/App_Data/TEMP/ExamineIndexes
 /Innovestech_Umbraco/App_Data/TEMP/NuCache/NuCache.Content.tlog
 /Innovestech_Umbraco/App_Data/TEMP/NuCache/NuCache.Content.db
+
+# Local secrets (see Innovestech_Umbraco/secrets.example.config)
+/Innovestech_Umbraco/secrets.config

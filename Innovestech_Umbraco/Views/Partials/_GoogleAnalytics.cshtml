@@ -1,0 +1,19 @@
+@inherits System.Web.Mvc.WebViewPage
+@using Innovestech_Umbraco.Helpers
+@{
+    // Measurement ID comes from appSettings "GoogleAnalytics:MeasurementId" (secrets.config).
+    // Leave it empty to turn analytics off, e.g. on dev/staging.
+    var gaId = SiteSettings.GaMeasurementId;
+}
+@if (!string.IsNullOrWhiteSpace(gaId))
+{
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=@gaId"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', '@gaId');
+    </script>
+}

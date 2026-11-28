@@ -1,0 +1,48 @@
+﻿@inherits UmbracoViewPage<Umbraco.Core.Models.Blocks.BlockListItem>
+@using ContentModels = Umbraco.Web.PublishedModels;
+@using TSPadel_Umbraco.Extensions;
+@{
+    var eventDate = (ContentModels.CaseStudiesBlock)Model.Content;
+}
+@{
+    var widths = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+{
+        { "25%", "col-12 col-md-3" },
+        { "33%", "col-12 col-md-4" },
+        { "50%", "col-12 col-md-6" },
+        { "66%", "col-12 col-md-8" },
+        { "75%", "col-12 col-md-9" }
+    };
+
+    var blockWidth = eventDate.Value<string>("blockWidth") ?? "";
+    string widthName = widths.TryGetValue(blockWidth, out var wcss) ? wcss : "col-12";
+
+    var crops = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+{
+        { "SMALL",  "small_Image" },
+        { "MEDIUM", "mediumImage" },
+        { "LARGE",  "largeImage" },
+        { "SQUARE", "squareImage" }
+    };
+
+    var crop = eventDate.Value<string>("imageCrop") ?? "";
+    string croppedName = crops.TryGetValue(crop, out var val) ? val : "sliderImage";
+}
+
+<div class="@widthName">
+    <ul class="bxslider">
+        @{
+            var caseStudies = eventDate.Value<IEnumerable<IPublishedContent>>("caseStudies");
+            foreach (var entry in caseStudies)
+            {
+                var typedMediaPickerSingle = entry.Value<MediaWithCrops>("headerImage");
+                var cropUrl = typedMediaPickerSingle.GetCropUrl("sliderImage");
+                <li>
+                    <a href="@entry.Url().Replace("https://localhost:44324","")">
+                        <img src='@cropUrl'>
+                    </a>
+                </li>
+            }
+        }
+    </ul>
+</div>

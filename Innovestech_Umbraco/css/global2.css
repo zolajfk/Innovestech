@@ -91,6 +91,33 @@ h2, .h2 {
     --bs-btn-disabled-border-color: var(--bs-secondary);
 }
 
+.btn-tertiary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--bs-tertiary);
+    --bs-btn-border-color: var(--bs-tertiary);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--bs-tertiary-hover);
+    --bs-btn-hover-border-color: var(--bs-tertiary-hover);
+    --bs-btn-focus-shadow-rgb: var(--bs-tertiary-hover-rgb);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--bs-tertiary-hover);
+    --bs-btn-active-border-color: var(--bs-tertiary-hover);
+    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: var(--bs-tertiary);
+    --bs-btn-disabled-border-color: var(--bs-tertiary);
+}
+
+.btn-white {
+    --bs-btn-color: var(--bs-secondary);
+    --bs-btn-bg: white;
+}
+
+.btn-white:hover {
+    --bs-btn-bg: var(--bs-secondary);
+    --bs-btn-color: white;
+}
+
 .btn-success {
     --bs-btn-color: #fff;
     --bs-btn-bg: var(--bs-success);

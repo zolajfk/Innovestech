@@ -14,62 +14,66 @@
     Boolean showCat = false;
     Boolean lazyImages = false;
 }
- @if (Model.HasValue("styleUsed"))
- {
-     var styleUsed = Model.Value<string>
-     ("styleUsed").ToUpper();
+@if (Model.HasValue("styleUsed"))
+{
+    var styleUsed = Model.Value<string>
+    ("styleUsed").ToUpper();
 
-     if (styleUsed == "TURQUOISE")
-     {
-         className = "bg-primary";
-     }
-     else if (styleUsed == "WHITE")
-     {
-         className = "bg-white";
-     }
-     else if (styleUsed == "GREY")
-     {
-         className = "bg-grey";
-     }
-     else if (styleUsed == "LIGHT GREY")
-     {
-         className = "bg-light-grey";
-     }
- }
+    if (styleUsed == "TURQUOISE")
+    {
+        className = "bg-primary";
+    }
+    else if (styleUsed == "WHITE")
+    {
+        className = "bg-white";
+    }
+    else if (styleUsed == "GREY")
+    {
+        className = "bg-grey";
+    }
+    else if (styleUsed == "LIGHT GREY")
+    {
+        className = "bg-light-grey";
+    }
+}
 @if (Model.HasValue("flexDirection"))
 {
-var flexDirection = Model.Value<string>
-    ("flexDirection").ToUpper();
+    var flexDirection = Model.Value<string>
+        ("flexDirection").ToUpper();
 
     if (flexDirection == "ROW")
     {
-    directionName = "row";
+        directionName = "row";
     }
     else if (flexDirection == "COLUMN")
     {
-    directionName = "flex-column";
+        directionName = "flex-column";
     }
     else
     {
-    directionName = "flex-column";
+        directionName = "flex-column";
     }
 }
-        <div class="col-12 p-0 m-0 blog row-gap-2 @className @directionName">
-            @foreach (var Blog in Blogs)
-            {
-                if (Blog.IsVisible())
-                {
-                    <div class="col-12 col-md-3">
-                        <div class="vstack gap-2">
-                            <a href="@Blog.Url().Replace("https://localhost:44324","")">
-                                <img class="img-fluid img-thumbnail rounded-4 w-100 object-fit-cover" src='https://innovestech.zolasystems.co.uk@(MediaHelper.GetMediaURL(Blog, "headerImage", 1024, HttpContext.Current.Request))' style="height: 300px">
-                            </a>
-                            <p class="px-2">@Blog.Name</p>
-                            <div class="px-2 mb-5">
-                                <a class="link-underline link-underline-opacity-0 link-underline-opacity-100-hover" href="@Blog.Url().Replace("https://localhost:44324","")">Read more <i class="fa fa-arrow-right"></i></a>
-                            </div>
-                        </div>
+
+@Html.GetBlockListHtml(Model.Value<Umbraco.Core.Models.Blocks.BlockListModel>("pageBlocks"))
+<div class="col-12 p-0 m-0 blog row-gap-2 @className @directionName">
+    @foreach (var Blog in Blogs)
+    {
+        if (Blog.IsVisible())
+        {
+            <div class="col-12 col-md-3">
+                <div class="vstack gap-2">
+                    <a href="@Blog.Url().Replace("https://localhost:44324","")">
+                        <img class="img-fluid img-thumbnail rounded-4 w-100 object-fit-cover" src='@(MediaHelper.GetMediaURL(Blog, "headerImage", 1024, HttpContext.Current.Request))' style="height: 300px">
+                    </a>
+                    <h3 class="px-2">@Blog.Name</h3>
+                    <p>@Blog.Value("companySynopsis")</p>
+                    <div class="px-2 mb-5">
+                        <a class="link-underline link-underline-opacity-0 link-underline-opacity-100-hover text-secondary" href="@Blog.Url().Replace("https://localhost:44324","")">Read more <i class="fa fa-arrow-right"></i></a>
                     </div>
-                }
-            }
-        </div>
+                </div>
+            </div>
+        }
+    }
+</div>
+@Html.GetBlockListHtml(Model.Value<Umbraco.Core.Models.Blocks.BlockListModel>("secondaryBlocks"))

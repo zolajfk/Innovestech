@@ -1,0 +1,43 @@
+﻿@inherits Umbraco.Web.Mvc.UmbracoViewPage
+@using System.Linq;
+@{Layout = null; Response.ContentType = "text/xml";}<?xml version='1.0' encoding='UTF-8' ?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+    @ListChildNodes(Umbraco.Content(1072).AncestorOrSelf(2))
+</urlset>
+
+@helper ListChildNodes(IPublishedContent startNode)
+{
+
+    foreach (var node in startNode.Children.Where(x => x.Value<Boolean>("hideInXmlSitemap") == false))
+    {
+        if (node.TemplateId > 0)
+        {
+            <url>
+                <loc>@GetUrlWithDomainPrefix(node.Url())</loc>
+                <lastmod>@(string.Format("{0:s}+00:00", node.UpdateDate))</lastmod>
+            </url>
+        }
+        if (node.Level <= 100 && node.Children.Count() > 0)
+        {
+            @ListChildNodes(node)
+        }
+    }
+}
+@functions {
+    private static string GetUrlWithDomainPrefix(string url)
+    {
+
+        if (url.StartsWith("/"))
+            url = url.Substring(1);
+        var domainPrefix = string.Format("https://{0}/", HttpContext.Current.Request.ServerVariables["HTTP_HOST"]);
+        url = url.Replace ("https://localhost:44324/","");
+        domainPrefix = domainPrefix.Replace("https://localhost:44324/", "");
+
+        if (url.StartsWith(domainPrefix))
+            return url.Replace("http:", "https:");
+        else
+            return domainPrefix + url;
+    }
+}

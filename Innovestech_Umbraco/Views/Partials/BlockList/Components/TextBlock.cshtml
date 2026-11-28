@@ -11,11 +11,14 @@
         { "EARTH GOLD",   "text-bg-secondary" },
         { "MOSS GREEN",   "text-bg-success" },
         { "AGED RED",     "text-bg-danger" },
-        { "WHITE",        "text-bg-white" }
+        { "WHITE",        "text-bg-white" },
+        { "GREY",        "text-bg-light" }
     };
 
     var style = eventDate.Value<string>("styleUsed") ?? "";
     string className = styles.TryGetValue(style, out var css) ? css : "";
+
+    var substyle = eventDate.Value<string>("subStyle") ?? "";
 
     var widths = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
 {
@@ -40,6 +43,48 @@
     string alignmentName = alignments.TryGetValue(blockAlignment, out var css3) ? css3 : "";
 }
 
-<div class="@widthName @className @alignmentName py-2 py-md-3">
-    @Html.Raw(eventDate.Value("text"))
-</div>
+@if (substyle == "" || substyle == "None")
+{
+    <div class="@widthName @className @alignmentName py-2 py-md-3">
+        @Html.Raw(eventDate.Value("text"))
+    </div>
+}
+else if (substyle == "Ticks")
+{
+    <div class="@widthName @className @alignmentName py-2 py-md-3">
+        <div class="col-12 m-0 p-0 row">
+            <div class="col-3 m-0 p-0 text-end"><i class="fa fa-check-circle fa-2x text-secondary"></i>&nbsp;&nbsp;</div>
+            <div class="col-9 m-0 p-0">
+                @Html.Raw(eventDate.Value("text"))
+            </div>
+        </div>
+    </div>
+}
+else if (substyle == "Gold Edge")
+{
+    <div class="@widthName @className @alignmentName py-2 py-md-3">
+        <div class="col-12 m-0 p-0 row">
+            <div class="col-md-2 m-0 p-0 text-end">&nbsp;&nbsp;</div>
+            <div class="col-md-8 m-0 p-2 border border-dark-subtle rounded-2">
+                <br />
+                @Html.Raw(eventDate.Value("text"))
+                <br />
+            </div>
+            <div class="col-md-2 m-0 p-0 text-end">&nbsp;&nbsp;</div>
+        </div>
+    </div>
+}
+else if (substyle == "Shadow Box")
+{
+    <div class="@widthName @className @alignmentName py-2 py-md-3">
+        <div class="col-12 m-0 p-0 row">
+            <div class="col-md-2 m-0 p-0 text-end">&nbsp;&nbsp;</div>
+            <div class="col-md-8 m-0 p-2 border border-dark-subtle rounded-2 bg-white @alignmentName">
+                <br />
+                @Html.Raw(eventDate.Value("text"))
+                <br />
+            </div>
+            <div class="col-md-2 m-0 p-0 text-end">&nbsp;&nbsp;</div>
+        </div>
+    </div>
+}
