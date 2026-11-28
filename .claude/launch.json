@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "innovestech-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "src/innovestech-web", "run", "dev"],
+      "port": 3000
+    }
+  ]
+}

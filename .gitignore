@@ -7,5 +7,17 @@
 /Innovestech_Umbraco/App_Data/TEMP/NuCache/NuCache.Content.tlog
 /Innovestech_Umbraco/App_Data/TEMP/NuCache/NuCache.Content.db
 
+# Content export output for the Umbraco 17 migration
+/Innovestech_Umbraco/App_Data/Export/
+
+# Umbraco 17 CMS (src/Innovestech.Cms also has its own .gitignore)
+src/Innovestech.Cms/bin/
+src/Innovestech.Cms/obj/
+src/Innovestech.Cms/umbraco/Data/
+src/Innovestech.Cms/umbraco/Logs/
+src/Innovestech.Cms/wwwroot/media/
+src/Innovestech.Cms/appsettings.Local.json
+src/Innovestech.Cms/appsettings.Production.json
+
 # Local secrets (see Innovestech_Umbraco/secrets.example.config)
 /Innovestech_Umbraco/secrets.config

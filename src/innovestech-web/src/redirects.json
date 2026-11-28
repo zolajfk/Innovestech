@@ -1,0 +1,42 @@
+[
+  {
+    "source": "/case-studies/capture-stroke-1",
+    "destination": "/case-studies/capture-stroke/",
+    "permanent": true
+  },
+  {
+    "source": "/case-studies/capture-stroke-2",
+    "destination": "/case-studies/capture-stroke/",
+    "permanent": true
+  },
+  {
+    "source": "/about-us",
+    "destination": "/about-innovestech/",
+    "permanent": true
+  },
+  {
+    "source": "/our-projects",
+    "destination": "/case-studies/",
+    "permanent": true
+  },
+  {
+    "source": "/our-aims",
+    "destination": "/about-innovestech/",
+    "permanent": true
+  },
+  {
+    "source": "/contact",
+    "destination": "/contact-innovestech/",
+    "permanent": true
+  },
+  {
+    "source": "/our-charities",
+    "destination": "/case-studies/",
+    "permanent": true
+  },
+  {
+    "source": "/our-case-studies",
+    "destination": "/case-studies/",
+    "permanent": true
+  }
+]

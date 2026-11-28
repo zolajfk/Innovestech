@@ -1,0 +1,4 @@
+/* Same libraries and versions as the Umbraco 8 site, now installed from npm instead of CDNs. */
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+@import "../styles/site.css";

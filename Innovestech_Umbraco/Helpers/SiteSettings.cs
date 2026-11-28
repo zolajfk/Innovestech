@@ -1,3 +1,4 @@
+using System;
 using System.Configuration;
 using System.Globalization;
 
@@ -14,8 +15,29 @@ namespace Innovestech_Umbraco.Helpers
         {
             var value = ConfigurationManager.AppSettings[key];
             if (string.IsNullOrWhiteSpace(value))
-                throw new ConfigurationErrorsException($"Missing appSetting '{key}'. Check secrets.config.");
+                throw new ConfigurationErrorsException($"Missing appSetting '{key}'. {DescribeSecretsFile()}");
             return value;
+        }
+
+        /// <summary>Explains where appSettings is looking for the external file, to make a missing setting easy to diagnose.</summary>
+        private static string DescribeSecretsFile()
+        {
+            try
+            {
+                var config = System.Web.Configuration.WebConfigurationManager.OpenWebConfiguration("~");
+                var fileAttribute = config.AppSettings.File;
+                if (string.IsNullOrEmpty(fileAttribute))
+                    return $"Web.config at '{config.FilePath}' has no file attribute on <appSettings> - add file=\"secrets.config\".";
+
+                var fullPath = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(config.FilePath), fileAttribute);
+                return System.IO.File.Exists(fullPath)
+                    ? $"<appSettings file=\"{fileAttribute}\"> points to '{fullPath}', which exists but does not contain this key."
+                    : $"<appSettings file=\"{fileAttribute}\"> points to '{fullPath}', which does not exist.";
+            }
+            catch (Exception ex)
+            {
+                return $"Check secrets.config (could not inspect Web.config: {ex.Message}).";
+            }
         }
 
         private static string GetOptional(string key) => ConfigurationManager.AppSettings[key];

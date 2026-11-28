@@ -563,6 +563,7 @@
     <Compile Include="Controller\AuthSurfaceController.cs" />
     <Compile Include="Controller\ApplicationFormSurfaceController.cs" />
     <Compile Include="Controller\ContactSurfaceController.cs" />
+    <Compile Include="Controller\ContentExportController.cs" />
     <Compile Include="Controller\MonitoringFormSurfaceController.cs" />
     <Compile Include="Extensions\DatabaseFunctions.cs" />
     <Compile Include="Extensions\MediaHelper.cs" />
